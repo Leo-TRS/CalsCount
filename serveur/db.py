@@ -19,7 +19,6 @@ def creer_table_repas():
                     id INTEGER PRIMARY KEY,
                     date TEXT,
                     type TEXT)""")
-
     conn.commit()
     conn.close()
 
@@ -31,40 +30,33 @@ def creer_table_aliment():
 
     conn.execute("""CREATE TABLE IF NOT EXISTS aliment(
                     id INTEGER PRIMARY KEY,
-                    repas_id INTEGER NOT NULL,
                     nom TEXT,
-                    quantite REAL,
                     calories INTEGER,
                     proteines REAL,
                     glucides REAL,
                     lipides REAL,
-                    fibres REAL,
-                    FOREIGN KEY (repas_id) REFERENCES repas(id))""")
-
+                    fibres REAL)""")
     conn.commit()
     conn.close()
 
 
 #TABLE 3 :
-def creer_table():
-    pass
-
-
-                    ########## LES INSTERT ##########
-
-
-#INSERT UN ALIMENT AVEC SES MACROS :
-def ajouter_aliment(repas_id, aliment_nom, aliment_quantite, aliment_calories, aliment_proteines, aliment_glucides, aliment_lipides, aliment_fibres):
+def creer_table_repas_aliment():
 
     conn = connexion()
 
-    conn.execute(
-        "INSERT INTO aliment(repas_id, nom, quantite, calories, proteines, glucides, lipides, fibres) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-        (repas_id, aliment_nom, aliment_quantite, aliment_calories, aliment_proteines, aliment_glucides, aliment_lipides, aliment_fibres)
-    )
-
+    conn.execute("""CREATE TABLE IF NOT EXISTS repas_aliment(
+                    id INTEGER PRIMARY KEY,
+                    repas_id INTEGER NOT NULL,
+                    aliment_id INTEGER NOT NULL,
+                    quantite REAL,
+                    FOREIGN KEY (repas_id) REFERENCES repas(id),
+                    FOREIGN KEY (aliment_id) REFERENCES aliment(id))""")
     conn.commit()
     conn.close()
+
+
+                    ########## LES INSERT ##########
 
 
 #INSERT UN REPAS :
@@ -76,7 +68,31 @@ def ajouter_repas(date, type_repas):
         "INSERT INTO repas(date, type) VALUES (?, ?)",
         (date, type_repas)
     )
+    conn.commit()
+    conn.close()
 
+
+#INSERT UN ALIMENT AVEC SES MACROS :
+def ajouter_aliment(aliment_nom, aliment_calories, aliment_proteines, aliment_glucides, aliment_lipides, aliment_fibres):
+
+    conn = connexion()
+
+    conn.execute(
+        "INSERT INTO aliment(nom, calories, proteines, glucides, lipides, fibres) VALUES (?, ?, ?, ?, ?, ?)",
+        (aliment_nom, aliment_calories, aliment_proteines, aliment_glucides, aliment_lipides, aliment_fibres)
+    )
+    conn.commit()
+    conn.close()
+
+
+#INSERT UN ALIMENT DANS UN REPAS :
+def ajouter_repas_aliment(repas_id, aliment_id, quantite):
+
+    conn = connexion()
+    conn.execute(
+        "INSERT INTO repas_aliment(repas_id, aliment_id, quantite) VALUES (?,?,?)",
+        (repas_id, aliment_id, quantite)        
+    )
     conn.commit()
     conn.close()
 
@@ -84,7 +100,11 @@ def ajouter_repas(date, type_repas):
 #TEST
 if __name__ == "__main__":
 
+    creer_table_repas()
     creer_table_aliment()
-    ajouter_aliment(1, "riz", 100, 110, 3, 50, 3, 2)
+    creer_table_repas_aliment()
+    ajouter_repas("2026-12-23", "dejeuner")
+    ajouter_aliment("riz", 130, 2.7, 28, 0.3, 0.4)
+    ajouter_repas_aliment(1, 1, 150)
 
 
