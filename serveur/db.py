@@ -7,6 +7,10 @@ def connexion():
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
 
+
+                    ########## LES TABLES ##########
+
+#TABLE 1 :
 def creer_table_repas():
 
     conn = connexion()
@@ -20,13 +24,14 @@ def creer_table_repas():
     conn.close()
 
 
+#TABLE 2 :
 def creer_table_aliment():
 
     conn = connexion()
 
-    conn.execute("""CREATE TABLE IF NOT EXISTS aliments(
+    conn.execute("""CREATE TABLE IF NOT EXISTS aliment(
                     id INTEGER PRIMARY KEY,
-                    repas id INTEGER NOT NULL,
+                    repas_id INTEGER NOT NULL,
                     nom TEXT,
                     quantite REAL,
                     calories INTEGER,
@@ -40,32 +45,46 @@ def creer_table_aliment():
     conn.close()
 
 
-def ajouter_aliment(aliment):
+#TABLE 3 :
+def creer_table():
+    pass
+
+
+                    ########## LES INSTERT ##########
+
+
+#INSERT UN ALIMENT AVEC SES MACROS :
+def ajouter_aliment(repas_id, aliment_nom, aliment_quantite, aliment_calories, aliment_proteines, aliment_glucides, aliment_lipides, aliment_fibres):
 
     conn = connexion()
 
     conn.execute(
-        "INSERT INTO aliment(nom, quantité, calories, proteines, glucides, lipides, fibres) VALUES (?, ?, ?, ?, ?, ?, ?)",
-        (aliment.nom, aliment.quantite, aliment.calories, aliment.proteines, aliment.glucides, aliment.lipides, aliment.fibres)
+        "INSERT INTO aliment(repas_id, nom, quantite, calories, proteines, glucides, lipides, fibres) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        (repas_id, aliment_nom, aliment_quantite, aliment_calories, aliment_proteines, aliment_glucides, aliment_lipides, aliment_fibres)
     )
 
     conn.commit()
     conn.close()
 
 
-def ajouter_repas(repas):
+#INSERT UN REPAS :
+def ajouter_repas(date, type_repas):
 
     conn = connexion()
 
     conn.execute(
-        "INSERT INTO repas(date, type) VALUES (?, ?, ?)",
-        (repas.date, repas.type)
+        "INSERT INTO repas(date, type) VALUES (?, ?)",
+        (date, type_repas)
     )
 
     conn.commit()
     conn.close()
 
-creer_table_repas()
-ajouter_repas(23/12/2026)
+
+#TEST
+if __name__ == "__main__":
+
+    creer_table_aliment()
+    ajouter_aliment(1, "riz", 100, 110, 3, 50, 3, 2)
 
 
