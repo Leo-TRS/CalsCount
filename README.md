@@ -39,4 +39,4 @@ python -m pip install "fastapi[standard]"
 fastapi dev serveur/main.py
 ```
 
-Documentation de l'API : http://127.0.0.1:8000/docs
+
