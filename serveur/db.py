@@ -91,10 +91,29 @@ def ajouter_repas_aliment(repas_id, aliment_id, quantite):
     conn = connexion()
     conn.execute(
         "INSERT INTO repas_aliment(repas_id, aliment_id, quantite) VALUES (?,?,?)",
-        (repas_id, aliment_id, quantite)        
+        (repas_id, aliment_id, quantite)
     )
     conn.commit()
     conn.close()
+    
+
+#LE CALCULE DU TOTAL DU JOUR :
+def total_du_jour(date):
+
+    conn = connexion()
+    ligne = conn.execute("""SELECT SUM(aliment.calories * repas_aliment.quantite) /100 AS calories, 
+                            SUM(aliment.proteines * repas_aliment.quantite) /100 AS proteines,
+                            SUM(aliment.glucides * repas_aliment.quantite) /100 AS glucides,
+                            SUM(aliment.lipides * repas_aliment.quantite) /100 AS lipides
+                            FROM repas_aliment
+                            JOIN aliment ON aliment.id = repas_aliment.aliment_id
+                            JOIN repas ON repas.id = repas_aliment.repas_id
+                            WHERE repas.date = ?""", 
+                            (date,)
+    ).fetchone()
+
+    conn.close()
+    return dict(ligne)
 
 
 #TEST
@@ -106,5 +125,5 @@ if __name__ == "__main__":
     ajouter_repas("2026-12-23", "dejeuner")
     ajouter_aliment("riz", 130, 2.7, 28, 0.3, 0.4)
     ajouter_repas_aliment(1, 1, 150)
-
+    print(total_du_jour("2026-12-23"))
 
