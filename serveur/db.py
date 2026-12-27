@@ -116,6 +116,23 @@ def total_du_jour(date):
     return dict(ligne)
 
 
+# La liste des aliments pour la méthode GET("/aliments")
+def lister_aliments():
+    
+    """ Le but de cette fonction est de lister chaque aliments et d'enregistrer dans un dict"""
+
+    resultat = []
+
+    conn = connexion()
+    lignes = conn.execute("SELECT * FROM aliment").fetchall()
+    conn.close()
+
+    for ligne in lignes:
+        resultat.append(dict(ligne))
+
+    return resultat
+
+
 #TEST
 if __name__ == "__main__":
 

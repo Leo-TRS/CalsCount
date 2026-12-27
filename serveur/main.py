@@ -1,7 +1,7 @@
 from fastapi import FastAPI, HTTPException, status, Path
 from typing import Optional
 from pydantic import BaseModel
-from db import total_du_jour, ajouter_aliment
+from db import total_du_jour, ajouter_aliment, lister_aliments
 
 app = FastAPI()
 
@@ -30,4 +30,13 @@ def creer_aliment(aliment:Aliment):
     ajouter_aliment(aliment.nom ,aliment.calories, aliment.proteines, aliment.glucides, aliment.lipides, aliment.fibres)
     return {"message" : "aliment ajouté"}
 
-# Méthode PUT qui uptdate les données 
+# GET aliments
+@app.get("/aliments")
+def lire_aliment():
+    return lister_aliments()
+
+# POST repas 
+
+# POST(/repas/{repas_id}/aliments)
+
+# GET(repas/{date})
