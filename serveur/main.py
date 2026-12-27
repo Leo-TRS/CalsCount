@@ -1,21 +1,14 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, status, Path
+from typing import Optional
 from pydantic import BaseModel
+from db import total_du_jour
 
 app = FastAPI()
 
-class Item(BaseModel):
-    nom: str
-    prix: float
-    dispo: bool | None = None
-
 @app.get("/")
-def lire_root():
-    return{"yoyoyo : Salut"}
+def root():
+    return{"yoyoyo" : "Salut"}
 
-@app.get("/items/{item_id}")
-def read_item(item_id: int, q: str | None = None):
-    return {"item_id": item_id, "q": q}
-
-@app.put("/item/{item_id}")
-def updtate_item(item_id: int, item: Item):
-    return {"item_name": item.name, "item_id": item_id}
+@app.get("/total/{date}")
+def get_total(date:str = Path(..., description="Table total du jour")):
+    return total_du_jour(date)
