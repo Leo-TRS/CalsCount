@@ -101,10 +101,10 @@ def ajouter_repas_aliment(repas_id, aliment_id, quantite):
 def total_du_jour(date):
 
     conn = connexion()
-    ligne = conn.execute("""SELECT SUM(aliment.calories * repas_aliment.quantite) /100 AS calories, 
-                            SUM(aliment.proteines * repas_aliment.quantite) /100 AS proteines,
-                            SUM(aliment.glucides * repas_aliment.quantite) /100 AS glucides,
-                            SUM(aliment.lipides * repas_aliment.quantite) /100 AS lipides
+    ligne = conn.execute("""SELECT COALESCE (SUM(aliment.calories * repas_aliment.quantite) /100, 0) AS calories, 
+                            COALESCE (SUM(aliment.proteines * repas_aliment.quantite) /100, 0) AS proteines,
+                            COALESCE (SUM(aliment.glucides * repas_aliment.quantite) /100, 0) AS glucides,
+                            COALESCE (SUM(aliment.lipides * repas_aliment.quantite) /100, 0) AS lipides
                             FROM repas_aliment
                             JOIN aliment ON aliment.id = repas_aliment.aliment_id
                             JOIN repas ON repas.id = repas_aliment.repas_id
@@ -122,8 +122,9 @@ if __name__ == "__main__":
     creer_table_repas()
     creer_table_aliment()
     creer_table_repas_aliment()
-    ajouter_repas("2026-12-23", "dejeuner")
-    ajouter_aliment("riz", 130, 2.7, 28, 0.3, 0.4)
-    ajouter_repas_aliment(1, 1, 150)
+    # ajouter_repas("2026-12-23", "dejeuner")
+    # ajouter_aliment("riz", 130, 2.7, 28, 0.3, 0.4)
+    # ajouter_repas_aliment(1, 1, 150)
+
     print(total_du_jour("2026-12-23"))
 
