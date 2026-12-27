@@ -19,7 +19,7 @@ Python, FastAPI, SQLite, HTML/CSS/JS, Ollama
 
 ```
 Navigateur (HTML/CSS/JS) → API FastAPI → SQLite
-                                └──────→ Ollama (IA locale)
+                                └──────→ LM studio (IA locale)
 ```
 
 ```
